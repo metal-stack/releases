@@ -223,7 +223,7 @@ docker-images:
       headscale:
         name: docker.io/headscale/headscale
         repository: https://github.com/juanfont/headscale
-        tag: v0.29.7
+        tag: v0.29.8
       headscale-db:
         name: docker.io/library/postgres
         repository: https://github.com/docker-library/postgres
