@@ -405,7 +405,7 @@ projects:
   metal-stack:
     api:
       repository: https://github.com/metal-stack/api
-      version: v0.11.0
+      version: v0.11.1
     mini-lab:
       repository: https://github.com/metal-stack/mini-lab
       version: v0.7.0
