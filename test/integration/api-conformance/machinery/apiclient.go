@@ -5,6 +5,7 @@ import (
 	"crypto/x509"
 	"encoding/base64"
 	"log/slog"
+	"net/http"
 	"os"
 	"testing"
 	"time"
@@ -47,7 +48,8 @@ func GetV1Client(t *testing.T) metalgo.Client {
 
 func GetV2Client(t *testing.T, log *slog.Logger, tokenRoles *adminv2.TokenServiceCreateRequest) (apiv2client.Client, string) {
 	var (
-		metalApiV2URL           = os.Getenv("METAL_APIV2_URL")
+		metalApiV2URL           = os.Getenv("METALCTLV2_API_URL")
+		metalApiV2CA            = os.Getenv("METALCTLV2_API_CA")
 		adminTokenCreateRequest = &adminv2.TokenServiceCreateRequest{
 			// User: new("api-conformance-tests"),
 			TokenCreateRequest: &apiv2.TokenServiceCreateRequest{
@@ -58,6 +60,25 @@ func GetV2Client(t *testing.T, log *slog.Logger, tokenRoles *adminv2.TokenServic
 		}
 	)
 
+	if metalApiV2URL == "" {
+		metalApiV2URL = os.Getenv("METAL_APIV2_URL")
+	}
+
+	var transport http.RoundTripper
+	if metalApiV2CA != "" {
+		caPEM, err := os.ReadFile(metalApiV2CA)
+		require.NoError(t, err)
+		pool := x509.NewCertPool()
+		ok := pool.AppendCertsFromPEM(caPEM)
+		require.True(t, ok, "no valid CA found in %s", metalApiV2CA)
+		httpTransport := http.DefaultTransport.(*http.Transport).Clone()
+		httpTransport.TLSClientConfig = &tls.Config{
+			RootCAs:    pool,
+			MinVersion: tls.VersionTLS12,
+		}
+		transport = httpTransport
+	}
+
 	if tokenRoles == nil {
 		tokenRoles = adminTokenCreateRequest
 	}
@@ -67,9 +88,10 @@ func GetV2Client(t *testing.T, log *slog.Logger, tokenRoles *adminv2.TokenServic
 	require.NoError(t, err)
 
 	apiv2ClientAdmin, err := apiv2client.New(&apiv2client.DialConfig{
-		BaseURL: metalApiV2URL,
-		Token:   apiV2TokenAdmin,
-		Log:     log,
+		BaseURL:   metalApiV2URL,
+		Token:     apiV2TokenAdmin,
+		Log:       log,
+		Transport: transport,
 	})
 	require.NoError(t, err)
 
@@ -100,9 +122,10 @@ func GetV2Client(t *testing.T, log *slog.Logger, tokenRoles *adminv2.TokenServic
 	require.NoError(t, err)
 
 	apiv2Client, err := apiv2client.New(&apiv2client.DialConfig{
-		BaseURL: metalApiV2URL,
-		Token:   userToken.Secret,
-		Log:     log,
+		BaseURL:   metalApiV2URL,
+		Token:     userToken.Secret,
+		Log:       log,
+		Transport: transport,
 	})
 	require.NoError(t, err)
 
