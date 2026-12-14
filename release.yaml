@@ -363,6 +363,10 @@ docker-images:
       promtail:
         name: docker.io/grafana/promtail
         tag: 2.8.2
+      vector:
+        name: docker.io/timberio/vector
+        repository: https://github.com/vectordotdev/vector
+        tag: 0.63.0-alpine
       ztp-nginx:
         name: docker.io/library/nginx
         repository: https://github.com/nginxinc/docker-nginx
