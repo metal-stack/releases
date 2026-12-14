@@ -349,6 +349,10 @@ docker-images:
         name: ghcr.io/openconfig/gnmic
         repository: https://github.com/openconfig/gnmic
         tag: 0.46.0
+      goflow2:
+        name: docker.io/netsampler/goflow2
+        repository: https://github.com/netsampler/goflow2
+        tag: v2.2.7
       image-cache-coredns:
         name: docker.io/coredns/coredns
         repository: https://github.com/coredns/coredns
