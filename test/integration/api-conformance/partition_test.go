@@ -34,8 +34,8 @@ var (
 		MgmtServiceAddresses: []string{"mgmt.test.partition"},
 		BootConfiguration: &apiv2.PartitionBootConfiguration{
 			Commandline: "a commandline",
-			ImageUrl:    "https://1.1.1.1",
-			KernelUrl:   "https://1.1.1.1",
+			ImageUrl:    "https://metal-stack.io",
+			KernelUrl:   "https://metal-stack.io",
 		},
 		DnsServers: []*apiv2.DNSServer{
 			{Ip: "1.1.1.1"},
