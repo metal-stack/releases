@@ -192,7 +192,7 @@ docker-images:
       metallb-health-sidecar:
         name: ghcr.io/metal-stack/metallb-health-sidecar
         repository: https://github.com/metal-stack/metallb-health-sidecar
-        tag: v0.2.0
+        tag: v0.3.0
       node-init:
         name: ghcr.io/metal-stack/node-init
         repository: https://github.com/metal-stack/node-init
