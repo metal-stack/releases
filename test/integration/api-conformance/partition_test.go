@@ -80,6 +80,7 @@ func TestPartition(t *testing.T) {
 						Self: &apiv2.SelfPermissions{
 							Methods: []string{
 								apiv2connect.PartitionServiceGetProcedure,
+								apiv2connect.VersionServiceGetProcedure,
 							},
 						},
 					},
@@ -89,15 +90,6 @@ func TestPartition(t *testing.T) {
 						Admin: &apiv2.AdminPermissions{
 							Methods: []string{
 								adminv2connect.PartitionServiceCreateProcedure,
-							},
-						},
-					},
-				},
-				{
-					Visibility: &apiv2.PermissionsByVisibility_Public{
-						Public: &apiv2.PublicPermissions{
-							Methods: []string{
-								apiv2connect.VersionServiceGetProcedure,
 							},
 						},
 					},

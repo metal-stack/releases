@@ -37,6 +37,7 @@ func TestIP(t *testing.T) {
 						Self: &apiv2.SelfPermissions{
 							Methods: []string{
 								apiv2connect.PartitionServiceGetProcedure,
+								apiv2connect.VersionServiceGetProcedure,
 							},
 						},
 					},
@@ -59,15 +60,6 @@ func TestIP(t *testing.T) {
 								apiv2connect.IPServiceGetProcedure,
 								apiv2connect.IPServiceCreateProcedure,
 								apiv2connect.IPServiceDeleteProcedure,
-							},
-						},
-					},
-				},
-				{
-					Visibility: &apiv2.PermissionsByVisibility_Public{
-						Public: &apiv2.PublicPermissions{
-							Methods: []string{
-								apiv2connect.VersionServiceGetProcedure,
 							},
 						},
 					},

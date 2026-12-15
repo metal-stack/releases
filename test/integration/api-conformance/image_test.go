@@ -57,6 +57,7 @@ func TestImage(t *testing.T) {
 						Self: &apiv2.SelfPermissions{
 							Methods: []string{
 								apiv2connect.ImageServiceGetProcedure,
+								apiv2connect.VersionServiceGetProcedure,
 							},
 						},
 					},
@@ -67,15 +68,6 @@ func TestImage(t *testing.T) {
 							Methods: []string{
 								adminv2connect.ImageServiceCreateProcedure,
 								adminv2connect.ImageServiceDeleteProcedure,
-							},
-						},
-					},
-				},
-				{
-					Visibility: &apiv2.PermissionsByVisibility_Public{
-						Public: &apiv2.PublicPermissions{
-							Methods: []string{
-								apiv2connect.VersionServiceGetProcedure,
 							},
 						},
 					},
