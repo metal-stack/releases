@@ -200,6 +200,7 @@ func TestFilesystemLayout(t *testing.T) {
 							Methods: []string{
 								apiv2connect.FilesystemServiceGetProcedure,
 								apiv2connect.TokenServiceListProcedure,
+								apiv2connect.VersionServiceGetProcedure,
 							},
 						},
 					},
@@ -210,15 +211,6 @@ func TestFilesystemLayout(t *testing.T) {
 							Methods: []string{
 								adminv2connect.FilesystemServiceCreateProcedure,
 								adminv2connect.FilesystemServiceDeleteProcedure,
-							},
-						},
-					},
-				},
-				{
-					Visibility: &apiv2.PermissionsByVisibility_Public{
-						Public: &apiv2.PublicPermissions{
-							Methods: []string{
-								apiv2connect.VersionServiceGetProcedure,
 							},
 						},
 					},

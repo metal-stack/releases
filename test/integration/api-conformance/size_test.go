@@ -104,6 +104,7 @@ func TestSize(t *testing.T) {
 						Self: &apiv2.SelfPermissions{
 							Methods: []string{
 								apiv2connect.SizeServiceGetProcedure,
+								apiv2connect.VersionServiceGetProcedure,
 							},
 						},
 					},
@@ -114,15 +115,6 @@ func TestSize(t *testing.T) {
 							Methods: []string{
 								adminv2connect.SizeServiceCreateProcedure,
 								adminv2connect.SizeServiceDeleteProcedure,
-							},
-						},
-					},
-				},
-				{
-					Visibility: &apiv2.PermissionsByVisibility_Public{
-						Public: &apiv2.PublicPermissions{
-							Methods: []string{
-								apiv2connect.VersionServiceGetProcedure,
 							},
 						},
 					},
