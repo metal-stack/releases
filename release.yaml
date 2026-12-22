@@ -255,7 +255,7 @@ docker-images:
       timescaledb:
         name: docker.io/timescale/timescaledb
         repository: https://github.com/timescale/timescaledb
-        tag: 2.25.1-pg17
+        tag: 2.32.3-pg17
       valkey:
         name: ghcr.io/valkey-io/valkey
         repository: https://github.com/valkey-io/valkey
