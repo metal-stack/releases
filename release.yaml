@@ -407,7 +407,7 @@ helm-charts:
   oidc:
     zitadel:
       repository: https://charts.zitadel.com/
-      tag: v4.22.0
+      tag: v4.23.0
       version: 10.5.0
 projects:
   metal-stack:
